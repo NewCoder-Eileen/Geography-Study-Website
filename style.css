@@ -607,6 +607,20 @@ a { color: var(--primary); text-decoration: none; }
   border-left: 3px solid var(--border-2);
   position: relative;
 }
+.concept-list li.c-head {
+  background: var(--primary-light);
+  border-left-color: var(--primary);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+}
+.concept-list li.c-div {
+  padding: 2px 0;
+  background: transparent;
+  border: none;
+  pointer-events: none;
+}
 
 .print-btn {
   margin-top: 20px;
