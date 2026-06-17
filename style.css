@@ -878,8 +878,37 @@ a { color: var(--primary); text-decoration: none; }
 
 .feedback.correct { background: var(--green-bg); border: 1px solid #bbf7d0; }
 .feedback.wrong { background: var(--red-bg); border: 1px solid #fecaca; }
+.feedback.neutral { background: var(--surface-2); border: 1px solid var(--border); }
 [data-theme="dark"] .feedback.correct { border-color: #166534; }
 [data-theme="dark"] .feedback.wrong { border-color: #991b1b; }
+
+.feedback.neutral .feedback-status { color: var(--primary); }
+
+/* ── Question Image & Context ── */
+.q-image {
+  margin-bottom: 18px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.q-image svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.q-context {
+  font-size: 13.5px;
+  color: var(--text-2);
+  background: var(--primary-light);
+  border-left: 3px solid var(--primary);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  line-height: 1.5;
+  font-style: italic;
+}
 
 .feedback-icon { font-size: 22px; flex-shrink: 0; line-height: 1.2; }
 

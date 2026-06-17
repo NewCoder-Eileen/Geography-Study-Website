@@ -357,16 +357,36 @@ function renderQuestion() {
   document.getElementById('quiz-prog-fill').style.width = pct + '%';
   document.getElementById('q-num').textContent = state.qIndex + 1;
 
-  // Score (count correct answers so far)
+  // Score (count correct answers so far — hidden in test mode)
   const score = state.answers.filter((a, i) => {
     if (a === null) return false;
     const realIdx = state.order[i];
     return a === unit.questions[realIdx].correct;
   }).length;
-  document.getElementById('q-score').textContent = score;
+  document.getElementById('q-score').textContent = state.mode === 'test' ? '?' : score;
+
+  // Question image / context
+  const imgEl = document.getElementById('q-image');
+  if (question.image) {
+    imgEl.innerHTML = question.image;
+    imgEl.style.display = 'block';
+  } else {
+    imgEl.innerHTML = '';
+    imgEl.style.display = 'none';
+  }
+  const ctxEl = document.getElementById('q-context');
+  if (question.context) {
+    ctxEl.textContent = question.context;
+    ctxEl.style.display = 'block';
+  } else {
+    ctxEl.style.display = 'none';
+  }
 
   // Question text
   document.getElementById('q-text').textContent = question.text;
+
+  // Reset pending selection when navigating to an unanswered question
+  if (!alreadyAnswered) state.selected = null;
 
   // Options
   const grid = document.getElementById('options-grid');
@@ -379,8 +399,13 @@ function renderQuestion() {
 
     let extraClass = '';
     if (alreadyAnswered) {
-      if (i === question.correct) extraClass = 'correct';
-      else if (i === savedAnswer && savedAnswer !== question.correct) extraClass = 'wrong';
+      if (state.mode === 'test') {
+        // Don't reveal correct/wrong during test mode
+        if (i === savedAnswer) extraClass = 'selected';
+      } else {
+        if (i === question.correct) extraClass = 'correct';
+        else if (i === savedAnswer && savedAnswer !== question.correct) extraClass = 'wrong';
+      }
       btn.disabled = true;
     } else if (i === state.selected) {
       extraClass = 'selected';
@@ -398,15 +423,21 @@ function renderQuestion() {
   // Feedback
   const feedbackEl = document.getElementById('feedback');
   if (alreadyAnswered) {
-    const correct = savedAnswer === question.correct;
     feedbackEl.style.display = 'flex';
-    feedbackEl.className = 'feedback ' + (correct ? 'correct' : 'wrong');
-    document.getElementById('feedback-icon').textContent = correct ? '✅' : '❌';
-    document.getElementById('feedback-status').textContent = correct ? 'Correct!' : 'Incorrect';
-    document.getElementById('feedback-expl').textContent = question.explanation;
+    if (state.mode === 'test') {
+      feedbackEl.className = 'feedback neutral';
+      document.getElementById('feedback-icon').textContent = '📝';
+      document.getElementById('feedback-status').textContent = 'Answer recorded';
+      document.getElementById('feedback-expl').textContent = 'Results and explanations will be revealed at the end.';
+    } else {
+      const correct = savedAnswer === question.correct;
+      feedbackEl.className = 'feedback ' + (correct ? 'correct' : 'wrong');
+      document.getElementById('feedback-icon').textContent = correct ? '✅' : '❌';
+      document.getElementById('feedback-status').textContent = correct ? 'Correct!' : 'Incorrect';
+      document.getElementById('feedback-expl').textContent = question.explanation;
+    }
   } else {
     feedbackEl.style.display = 'none';
-    state.selected = null;
   }
 
   // Nav buttons
