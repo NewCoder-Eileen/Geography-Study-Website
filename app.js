@@ -302,7 +302,11 @@ function openUnit(unit) {
     <div class="concept-block">
       <div class="concept-title">${kc.title}</div>
       <ul class="concept-list">
-        ${kc.items.map(item => `<li>${item}</li>`).join('')}
+        ${kc.items.map(item => {
+            if (item.startsWith('⬥ ')) return `<li class="c-head">${item.slice(2)}</li>`;
+            if (item === '---') return `<li class="c-div"></li>`;
+            return `<li>${item}</li>`;
+          }).join('')}
       </ul>
     </div>
   `).join('');
