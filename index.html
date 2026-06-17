@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CGC1W1 Geography — Exam Prep</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🌍</span>
+        <div class="logo-text">
+          <span class="logo-title">CGC1W1</span>
+          <span class="logo-sub">Geography Exam Prep</span>
+        </div>
+      </div>
+      <nav class="header-nav" id="header-nav">
+        <button class="nav-btn active" data-goto="dashboard">🏠 Home</button>
+        <button class="nav-btn" data-goto="unit-1">Unit 1</button>
+        <button class="nav-btn" data-goto="unit-2">Unit 2</button>
+        <button class="nav-btn" data-goto="unit-3">Unit 3</button>
+        <button class="nav-btn" data-goto="unit-4">Unit 4</button>
+        <button class="nav-btn" data-goto="unit-5">Unit 5</button>
+      </nav>
+      <div class="header-right">
+        <button class="dark-toggle" id="darkToggle" title="Toggle dark mode" aria-label="Toggle dark mode">
+          <span id="darkIcon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- ─── VIEW: DASHBOARD ─── -->
+    <div id="view-dashboard" class="view active">
+
+      <div class="exam-banner">
+        <div class="exam-banner-left">
+          <div class="exam-badge">📅 EXAM</div>
+          <div>
+            <div class="exam-title">CGC1W1 Geography</div>
+            <div class="exam-meta">Thursday, June 18th &bull; 8:30 AM &bull; Room 204</div>
+          </div>
+        </div>
+        <div class="countdown" id="countdown">
+          <div class="cd-block">
+            <span class="cd-val" id="cd-h">--</span>
+            <span class="cd-lbl">Hours</span>
+          </div>
+          <span class="cd-colon">:</span>
+          <div class="cd-block">
+            <span class="cd-val" id="cd-m">--</span>
+            <span class="cd-lbl">Mins</span>
+          </div>
+          <span class="cd-colon">:</span>
+          <div class="cd-block">
+            <span class="cd-val" id="cd-s">--</span>
+            <span class="cd-lbl">Secs</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-tile">
+          <div class="stat-icon">⭐</div>
+          <div class="stat-num" id="stat-pts">0</div>
+          <div class="stat-lbl">Total Points</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-icon">📈</div>
+          <div class="stat-num" id="stat-avg">—</div>
+          <div class="stat-lbl">Average Score</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-icon">✅</div>
+          <div class="stat-num" id="stat-done">0/5</div>
+          <div class="stat-lbl">Units Done</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-icon">🎯</div>
+          <div class="stat-num" id="stat-qs">0/50</div>
+          <div class="stat-lbl">Questions Done</div>
+        </div>
+      </div>
+
+      <div class="progress-section">
+        <div class="progress-label-row">
+          <span class="progress-heading">Overall Progress</span>
+          <span class="progress-pct" id="overall-pct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="overall-bar" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="section-title">Study Units</div>
+      <div class="units-grid" id="units-grid">
+        <!-- populated by app.js -->
+      </div>
+    </div>
+
+    <!-- ─── VIEW: UNIT DETAIL ─── -->
+    <div id="view-unit" class="view">
+      <button class="back-link" id="back-from-unit">← Back to Dashboard</button>
+
+      <div class="unit-hero" id="unit-hero">
+        <!-- populated by app.js -->
+      </div>
+
+      <div class="unit-best-score" id="unit-best-score" style="display:none"></div>
+
+      <!-- Key Concepts Accordion -->
+      <div class="accordion-card">
+        <button class="accordion-toggle" id="accordion-toggle">
+          <span>📚 Key Concepts &amp; Study Notes</span>
+          <span class="accordion-arrow" id="accordion-arrow">▼</span>
+        </button>
+        <div class="accordion-body" id="accordion-body">
+          <div id="concepts-content">
+            <!-- populated by app.js -->
+          </div>
+          <button class="print-btn" onclick="printConcepts()">🖨️ Print Key Concepts</button>
+        </div>
+      </div>
+
+      <!-- Quiz Setup -->
+      <div class="quiz-setup-card">
+        <h3 class="setup-heading">Start Practice Quiz</h3>
+        <div class="setup-rows">
+          <div class="setup-group">
+            <div class="setup-label">Mode</div>
+            <div class="pill-group" id="mode-pills">
+              <button class="pill active" data-mode="study">📖 Study Mode</button>
+              <button class="pill" data-mode="test">🎯 Test Mode</button>
+            </div>
+            <div class="setup-hint" id="mode-hint">Unlimited attempts. Instant feedback after each answer.</div>
+          </div>
+          <div class="setup-group">
+            <div class="setup-label">Question Order</div>
+            <div class="pill-group" id="order-pills">
+              <button class="pill active" data-shuffle="false">📋 In Order</button>
+              <button class="pill" data-shuffle="true">🔀 Shuffled</button>
+            </div>
+          </div>
+        </div>
+        <button class="start-btn" id="start-btn">▶ Start Quiz</button>
+      </div>
+    </div>
+
+    <!-- ─── VIEW: QUIZ ─── -->
+    <div id="view-quiz" class="view">
+      <div class="quiz-topbar">
+        <button class="quit-btn" id="quit-btn">✕ Quit</button>
+        <div class="quiz-topbar-center">
+          <span class="quiz-unit-label" id="quiz-unit-label">Unit 1</span>
+          <span class="mode-chip" id="mode-chip">Study</span>
+        </div>
+        <div class="quiz-score-chip">
+          <span id="q-score">0</span>/<span id="q-total-score">10</span> pts
+        </div>
+      </div>
+
+      <div class="quiz-prog-track">
+        <div class="quiz-prog-fill" id="quiz-prog-fill" style="width:0%"></div>
+      </div>
+
+      <div class="q-counter">Question <span id="q-num">1</span> of <span id="q-of">10</span></div>
+
+      <div class="quiz-card" id="quiz-card">
+        <div class="q-text" id="q-text"></div>
+        <div class="options-grid" id="options-grid"></div>
+        <div class="feedback" id="feedback" style="display:none">
+          <div class="feedback-icon" id="feedback-icon"></div>
+          <div class="feedback-body">
+            <div class="feedback-status" id="feedback-status"></div>
+            <div class="feedback-expl" id="feedback-expl"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiz-nav-bar">
+        <button class="qnav-btn" id="prev-btn" disabled>← Prev</button>
+        <button class="submit-btn" id="submit-btn" disabled>Submit Answer</button>
+        <button class="qnav-btn" id="next-btn" style="display:none">Next →</button>
+        <button class="finish-btn" id="finish-btn" style="display:none">See Results →</button>
+      </div>
+    </div>
+
+    <!-- ─── VIEW: RESULTS ─── -->
+    <div id="view-results" class="view">
+      <div class="results-hero" id="results-hero">
+        <!-- populated by app.js -->
+      </div>
+      <div class="results-breakdown">
+        <h3 class="breakdown-title">Question Review</h3>
+        <div id="results-list"></div>
+      </div>
+      <div class="results-actions">
+        <button class="retake-btn" id="retake-btn">🔄 Retake Quiz</button>
+        <button class="home-btn" id="results-home-btn">🏠 Dashboard</button>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>CGC1W1 Geography Study Site &bull; You've got this! 🌍 Good luck on your exam!</p>
+  </footer>
+
+  <!-- Print-only key concepts area -->
+  <div id="print-area" style="display:none">
+    <h1>CGC1W1 — Key Concepts</h1>
+    <p>Exam: Thursday June 18th, 8:30 AM, Room 204</p>
+    <div id="print-content"></div>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
